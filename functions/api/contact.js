@@ -60,6 +60,57 @@ Promotor de Project 15/70`,
   },
 };
 
+const B2B_TEMPLATES = {
+  nl: {
+    subject: 'Bevestiging B2B-partnership in natura – Project 15/70',
+    body: `Beste [Contact Person],
+
+Hartelijk dank voor uw interesse om als B2B-partner in natura bij te dragen aan Project 15/70 voor Save the Children. Geweldig dat uw bedrijf samen met ons grenzen wil verleggen voor kinderen wereldwijd!
+
+Met deze e-mail bevestigen wij de ontvangst van uw aanmelding als [Selected Package].
+
+Dit is een samenwerking op basis van diensten, expertise of materiaal, en dus géén directe gelddonatie waarvoor een fiscaal attest wordt opgemaakt. Wij nemen zo snel mogelijk contact met u op om te bekijken hoe uw bijdrage het beste kan worden ingezet richting de 17.500 hoogtemeters in Albir, en om een passende zichtbaarheid op maat af te spreken.
+
+Heeft u in de tussentijd nog vragen? Reageer dan gerust op deze e-mail.
+
+Met vriendelijke en sportieve groet,
+Terro
+Initiatiefnemer Project 15/70`,
+  },
+  en: {
+    subject: 'Confirmation of B2B in-kind partnership – Project 15/70',
+    body: `Dear [Contact Person],
+
+Thank you very much for your interest in contributing as a B2B partner in kind to Project 15/70 for Save the Children. It is wonderful that your company wants to join us in pushing boundaries for children worldwide!
+
+With this email, we confirm the receipt of your application as [Selected Package].
+
+This is a partnership based on services, expertise or materials, and therefore not a direct cash donation for which a tax certificate is issued. We will contact you as soon as possible to discuss how your contribution can best be used towards the 17,500 altitude meters in Albir, and to agree on tailored visibility.
+
+If you have any questions in the meantime, please feel free to reply to this email.
+
+Kind and sporty regards,
+Terro
+Initiator of Project 15/70`,
+  },
+  es: {
+    subject: 'Confirmación de asociación B2B en especie – Project 15/70',
+    body: `Estimado/a [Contact Person],
+
+Muchas gracias por su interés en contribuir como socio B2B en especie a Project 15/70 para Save the Children. ¡Es fantástico que su empresa quiera unirse a nosotros para superar límites por los niños de todo el mundo!
+
+Por medio de este correo electrónico, confirmamos la recepción de su solicitud como [Selected Package].
+
+Se trata de una colaboración basada en servicios, experiencia o material, y por tanto no es una donación en efectivo directa para la que se emite un certificado fiscal. Nos pondremos en contacto con usted lo antes posible para estudiar cómo puede aprovecharse mejor su aporte hacia los 17.500 metros de desnivel en Albir, y acordar una visibilidad a medida.
+
+Si tiene alguna pregunta mientras tanto, no dude en responder a este correo electrónico.
+
+Atentamente,
+Terro
+Promotor de Project 15/70`,
+  },
+};
+
 const ADMIN_TEMPLATES = {
   nl: {
     subject: 'Nieuwe sponsoring aanvraag – Project 15/70',
@@ -140,18 +191,20 @@ export async function onRequestPost(context) {
     }
 
     if (payload.type === 'sponsoring') {
-      const { language = 'nl', company, contact, email, phone, tier, message } = payload;
+      const { language = 'nl', company, contact, email, phone, tier, tierLabel, message } = payload;
 
       if (!company || !contact || !email || !tier) {
         return jsonResponse({ error: 'Missing required fields' }, 400);
       }
 
       const lang = ['nl', 'en', 'es'].includes(language) ? language : 'nl';
-      const template = SPONSOR_TEMPLATES[lang];
+      const isB2B = tier === 'B2B';
+      const displayPackage = tierLabel || tier;
+      const template = isB2B ? B2B_TEMPLATES[lang] : SPONSOR_TEMPLATES[lang];
 
       const text = template.body
         .replace(/\[Contact Person\]/g, contact)
-        .replace(/\[Selected Package\]/g, tier);
+        .replace(/\[Selected Package\]/g, displayPackage);
 
       await sendEmail({
         env,
@@ -163,14 +216,21 @@ export async function onRequestPost(context) {
       });
 
       const adminTemplate = ADMIN_TEMPLATES[lang];
+      const b2bNote = {
+        nl: 'Dit is een B2B-partnership in natura: géén directe gelddonatie en géén fiscaal attest.',
+        en: 'This is a B2B in-kind partnership: not a direct cash donation and no tax certificate.',
+        es: 'Se trata de una asociación B2B en especie: no es una donación en efectivo directa ni se emite certificado fiscal.',
+      }[lang];
+
       const adminText = [
         `Bedrijf: ${company}`,
         `Contactpersoon: ${contact}`,
         `E-mail: ${email}`,
         `Telefoon: ${phone || '-'}`,
-        `Pakket: ${tier}`,
+        `Pakket: ${displayPackage}${isB2B ? ' (' + b2bNote + ')' : ''}`,
+        isB2B ? `Notitie: ${b2bNote}` : '',
         `Bericht: ${message || '-'}`,
-      ].join('\n');
+      ].filter(Boolean).join('\n');
 
       const adminEmail = env.SPONSORING_EMAIL || 'sponsoring@project1570.org';
       await sendEmail({

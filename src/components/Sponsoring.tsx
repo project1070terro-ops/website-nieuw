@@ -31,6 +31,10 @@ interface SponsoringCopy {
     silver: string;
     bronze: string;
   }[];
+  b2b: {
+    title: string;
+    text: string;
+  };
   form: {
     company: string;
     person: string;
@@ -81,6 +85,10 @@ const copy: Record<Language, SponsoringCopy> = {
       { label: 'Content & PR', gold: `Officiële persvermelding + persoonlijke foto/videocontent vanuit Albir voor uw eigen corporate marketing.`, silver: `—`, bronze: `—` },
       { label: 'Investering', gold: `€ 1000`, silver: `€ 500`, bronze: `€ 250` },
     ],
+    b2b: {
+      title: 'Liever bijdragen met expertise, diensten of materiaal?',
+      text: 'Naast financiële sponsoring werken wij ook samen met geselecteerde B2B-partners in natura (zoals fysieke begeleiding, materiaal of logistiek), naar het voorbeeld van onze partner Bikefit Van Staeyen. Heeft uw bedrijf een dienst of product dat bijdraagt aan een optimale voorbereiding richting de 17.500 hoogtemeters in Albir? Selecteer hieronder \'B2B Partner (Diensten / Materiaal)\' en wij nemen contact met u op om een passende zichtbaarheid op maat te bespreken.',
+    },
     form: {
       company: 'Naam Bedrijf',
       person: 'Contactpersoon',
@@ -91,6 +99,7 @@ const copy: Record<Language, SponsoringCopy> = {
         { key: 'Gold', label: 'Goud' },
         { key: 'Silver', label: 'Zilver' },
         { key: 'Bronze', label: 'Brons' },
+        { key: 'B2B', label: 'B2B Partner (Diensten / Materiaal)' },
       ],
       submit: 'SPONSOR NU SAVE THE CHILDREN ➔',
       success: 'Bedankt voor uw interesse. We nemen zo snel mogelijk contact met u op.',
@@ -133,6 +142,10 @@ const copy: Record<Language, SponsoringCopy> = {
       { label: 'Content & PR', gold: `Official press mention + personalized photo/video content from Albir for your own corporate marketing.`, silver: `—`, bronze: `—` },
       { label: 'Investment', gold: `€ 1000`, silver: `€ 500`, bronze: `€ 250` },
     ],
+    b2b: {
+      title: 'Prefer to contribute with expertise, services or materials?',
+      text: 'In addition to financial sponsorship, we also work with selected B2B partners in kind (such as physical guidance, equipment or logistics), following the example of our partner Bikefit Van Staeyen. Does your company have a service or product that contributes to an optimal preparation for the 17,500 altitude meters in Albir? Select \'B2B Partner (Services / Materials)\' below and we will contact you to discuss tailored visibility.',
+    },
     form: {
       company: 'Company Name',
       person: 'Contact Person',
@@ -143,6 +156,7 @@ const copy: Record<Language, SponsoringCopy> = {
         { key: 'Gold', label: 'Gold' },
         { key: 'Silver', label: 'Silver' },
         { key: 'Bronze', label: 'Bronze' },
+        { key: 'B2B', label: 'B2B Partner (Services / Materials)' },
       ],
       submit: 'SPONSOR SAVE THE CHILDREN NOW ➔',
       success: 'Thank you for your interest. We will get back to you as soon as possible.',
@@ -185,6 +199,10 @@ const copy: Record<Language, SponsoringCopy> = {
       { label: 'Contenido y RP', gold: `Mención oficial en prensa + material de foto/video personalizado desde Albir para su marketing corporativo.`, silver: `—`, bronze: `—` },
       { label: 'Inversión', gold: `€ 1000`, silver: `€ 500`, bronze: `€ 250` },
     ],
+    b2b: {
+      title: '¿Prefiere contribuir con experiencia, servicios o material?',
+      text: 'Además del patrocinio financiero, también colaboramos con socios B2B seleccionados en especie (como acompañamiento físico, material o logística), siguiendo el ejemplo de nuestro socio Bikefit Van Staeyen. ¿Su empresa dispone de un servicio o producto que contribuya a una preparación óptima para los 17.500 metros de desnivel en Albir? Seleccione \'Socio B2B (Servicios / Material)\' a continuación y nos pondremos en contacto para hablar de una visibilidad a medida.',
+    },
     form: {
       company: 'Nombre de la Empresa',
       person: 'Persona de Contacto',
@@ -195,6 +213,7 @@ const copy: Record<Language, SponsoringCopy> = {
         { key: 'Gold', label: 'Oro' },
         { key: 'Silver', label: 'Plata' },
         { key: 'Bronze', label: 'Bronce' },
+        { key: 'B2B', label: 'Socio B2B (Servicios / Material)' },
       ],
       submit: 'PATROCINE A SAVE THE CHILDREN AHORA ➔',
       success: 'Gracias por su interés. Nos pondremos en contacto con usted lo antes posible.',
@@ -206,6 +225,7 @@ const PACKAGE_EUROS: Record<string, number> = {
   Gold: 1000,
   Silver: 500,
   Bronze: 250,
+  B2B: 0,
 };
 
 export function Sponsoring({ t, language, navigate, onSponsoring, totalDonated }: SponsoringProps) {
@@ -242,6 +262,7 @@ export function Sponsoring({ t, language, navigate, onSponsoring, totalDonated }
     const email = String(formData.get('email') || '').trim();
     const phone = String(formData.get('phone') || '').trim();
     const selectedTier = String(formData.get('tier') || tier);
+    const selectedTierLabel = c.form.tierOptions.find((o) => o.key === selectedTier)?.label || selectedTier;
 
     const nextErrors: Record<string, string> = {};
     if (!company) nextErrors.company = t.required;
@@ -294,6 +315,7 @@ export function Sponsoring({ t, language, navigate, onSponsoring, totalDonated }
             email,
             phone,
             tier: selectedTier,
+            tierLabel: selectedTierLabel,
             message: '',
             website,
           }),
@@ -368,6 +390,13 @@ export function Sponsoring({ t, language, navigate, onSponsoring, totalDonated }
               ))}
             </div>
           ))}
+        </div>
+      </section>
+
+      <section className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 pb-6">
+        <div className="rounded-xl border border-white/10 border-l-4 border-l-[#c05a28] bg-[#111] p-6">
+          <h3 className="text-lg font-semibold text-white mb-2">{c.b2b.title}</h3>
+          <p className="text-sm leading-relaxed text-white/80">{c.b2b.text}</p>
         </div>
       </section>
 
