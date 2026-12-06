@@ -228,8 +228,7 @@ export async function onRequestPost(context) {
         `E-mail: ${email}`,
         `Telefoon: ${phone || '-'}`,
         `Pakket: ${displayPackage}${isB2B ? ' (' + b2bNote + ')' : ''}`,
-        isB2B ? `Notitie: ${b2bNote}` : '',
-        `Bericht: ${message || '-'}`,
+        isB2B ? `B2B-voorstel: ${message || '-'}` : `Bericht: ${message || '-'}`,
       ].filter(Boolean).join('\n');
 
       const adminEmail = env.SPONSORING_EMAIL || 'sponsoring@project1570.org';

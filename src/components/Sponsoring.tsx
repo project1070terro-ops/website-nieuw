@@ -44,6 +44,12 @@ interface SponsoringCopy {
     tierOptions: { key: string; label: string }[];
     submit: string;
     success: string;
+    b2bInfo: string;
+    b2bProposalLabel: string;
+    b2bProposalPlaceholder: string;
+    b2bSubmit: string;
+    b2bSuccess: string;
+    b2bToast: string;
   };
 }
 
@@ -103,6 +109,12 @@ const copy: Record<Language, SponsoringCopy> = {
       ],
       submit: 'SPONSOR NU SAVE THE CHILDREN ➔',
       success: 'Bedankt voor uw interesse. We nemen zo snel mogelijk contact met u op.',
+      b2bInfo: 'Let op: Een B2B-samenwerking in natura is een rechtstreekse overeenkomst met Project 15/70 ter ondersteuning van de voorbereiding. Deze aanvraag loopt buiten Save the Children om en levert geen fiscaal attest op.',
+      b2bProposalLabel: 'OMSCHRIJVING VAN UW B2B-VOORSTEL (DIENSTEN / MATERIAAL)',
+      b2bProposalPlaceholder: 'Licht hier kort toe welke expertise, diensten of materialen uw bedrijf graag aanbiedt...',
+      b2bSubmit: 'VERSTUUR B2B VOORSTEL ➔',
+      b2bSuccess: 'Bedankt voor uw B2B-voorstel. We nemen zo snel mogelijk contact met u op.',
+      b2bToast: 'Bedankt voor uw B2B-voorstel! Wij hebben uw gegevens in goede orde ontvangen en nemen binnenkort contact op om de mogelijkheden te bespreken.',
     },
   },
   en: {
@@ -160,6 +172,12 @@ const copy: Record<Language, SponsoringCopy> = {
       ],
       submit: 'SPONSOR SAVE THE CHILDREN NOW ➔',
       success: 'Thank you for your interest. We will get back to you as soon as possible.',
+      b2bInfo: 'Please note: A B2B in-kind partnership is a direct agreement with Project 15/70 to support the preparation. This application is separate from Save the Children and does not provide a tax certificate.',
+      b2bProposalLabel: 'DESCRIPTION OF YOUR B2B PROPOSAL (SERVICES / MATERIALS)',
+      b2bProposalPlaceholder: 'Briefly describe which expertise, services or materials your company would like to offer...',
+      b2bSubmit: 'SEND B2B PROPOSAL ➔',
+      b2bSuccess: 'Thank you for your B2B proposal. We will get back to you as soon as possible.',
+      b2bToast: 'Thank you for your B2B proposal! We have received your details and will contact you soon to discuss the possibilities.',
     },
   },
   es: {
@@ -217,6 +235,12 @@ const copy: Record<Language, SponsoringCopy> = {
       ],
       submit: 'PATROCINE A SAVE THE CHILDREN AHORA ➔',
       success: 'Gracias por su interés. Nos pondremos en contacto con usted lo antes posible.',
+      b2bInfo: 'Atención: una colaboración B2B en especie es un acuerdo directo con Project 15/70 para apoyar la preparación. Esta solicitud no forma parte de Save the Children y no genera certificado fiscal.',
+      b2bProposalLabel: 'DESCRIPCIÓN DE SU PROPUESTA B2B (SERVICIOS / MATERIALES)',
+      b2bProposalPlaceholder: 'Describa brevemente qué experiencia, servicios o materiales le gustaría ofrecer su empresa...',
+      b2bSubmit: 'ENVIAR PROPUESTA B2B ➔',
+      b2bSuccess: 'Gracias por su propuesta B2B. Nos pondremos en contacto con usted lo antes posible.',
+      b2bToast: '¡Gracias por su propuesta B2B! Hemos recibido sus datos correctamente y nos pondremos en contacto pronto para analizar las posibilidades.',
     },
   },
 };
@@ -235,6 +259,7 @@ export function Sponsoring({ t, language, navigate, onSponsoring, totalDonated }
   const [tier, setTier] = useState(c.form.tierOptions[0].key);
   const [showPopup, setShowPopup] = useState(false);
   const [subscribe, setSubscribe] = useState(false);
+  const [b2bProposal, setB2bProposal] = useState('');
 
   const [fieldErrors, setFieldErrors] = useState<Record<string, string>>({});
 
@@ -272,6 +297,9 @@ export function Sponsoring({ t, language, navigate, onSponsoring, totalDonated }
       nextErrors.email = t.invalidEmail;
     }
     if (!phone) nextErrors.phone = t.required;
+    if (selectedTier === 'B2B' && !b2bProposal.trim()) {
+      nextErrors.b2bProposal = t.required;
+    }
 
     if (Object.keys(nextErrors).length > 0) {
       setFieldErrors(nextErrors);
@@ -282,6 +310,7 @@ export function Sponsoring({ t, language, navigate, onSponsoring, totalDonated }
     setSaving(true);
 
     const euros = PACKAGE_EUROS[selectedTier] ?? 0;
+    const proposalText = selectedTier === 'B2B' ? b2bProposal.trim() : '';
 
     try {
       if (!supabase) {
@@ -295,7 +324,7 @@ export function Sponsoring({ t, language, navigate, onSponsoring, totalDonated }
         phone,
         tier: selectedTier,
         amount_eur: euros,
-        message: '',
+        message: proposalText,
         status: 'pending',
       });
 
@@ -316,7 +345,7 @@ export function Sponsoring({ t, language, navigate, onSponsoring, totalDonated }
             phone,
             tier: selectedTier,
             tierLabel: selectedTierLabel,
-            message: '',
+            message: proposalText,
             website,
           }),
         });
@@ -334,6 +363,7 @@ export function Sponsoring({ t, language, navigate, onSponsoring, totalDonated }
 
       (event.target as HTMLFormElement).reset();
       setSubscribe(false);
+      setB2bProposal('');
       await onSponsoring();
       setShowPopup(true);
     } catch (err) {
@@ -435,12 +465,33 @@ export function Sponsoring({ t, language, navigate, onSponsoring, totalDonated }
           </div>
           <label>
             {c.form.tier}
-            <select name="tier" value={tier} onChange={(e) => { setTier(e.target.value); clearFieldError('tier'); }}>
+            <select name="tier" value={tier} onChange={(e) => { setTier(e.target.value); clearFieldError('tier'); clearFieldError('b2bProposal'); }}>
               {c.form.tierOptions.map((option) => (
                 <option key={option.key} value={option.key}>{option.label}</option>
               ))}
             </select>
           </label>
+          {tier === 'B2B' && (
+            <div className="rounded-lg border border-white/10 bg-[#c05a28]/10 p-3 text-sm text-white/80">
+              {c.form.b2bInfo}
+            </div>
+          )}
+          {tier === 'B2B' && (
+            <label>
+              {c.form.b2bProposalLabel}
+              <textarea
+                name="message"
+                rows={3}
+                value={b2bProposal}
+                placeholder={c.form.b2bProposalPlaceholder}
+                onChange={(event) => {
+                  setB2bProposal(event.target.value);
+                  clearFieldError('b2bProposal');
+                }}
+              />
+              {fieldErrors.b2bProposal && <p className="text-xs font-normal text-orange-500 mt-1 block lowercase-reset">{fieldErrors.b2bProposal}</p>}
+            </label>
+          )}
           <label className="newsletter-optin">
             <input
               type="checkbox"
@@ -452,7 +503,7 @@ export function Sponsoring({ t, language, navigate, onSponsoring, totalDonated }
           </label>
           {error && <p className="error-message">{error}</p>}
           <button className="button button-primary cta-large" type="submit" disabled={saving}>
-            {saving ? '...' : c.form.submit}
+            {saving ? '...' : (tier === 'B2B' ? c.form.b2bSubmit : c.form.submit)}
           </button>
         </form>
       </section>
@@ -478,8 +529,8 @@ export function Sponsoring({ t, language, navigate, onSponsoring, totalDonated }
             <div className="mb-4 flex h-12 w-12 items-center justify-center rounded-full bg-[var(--orange)]/20 text-[var(--orange)]">
               <Check size={24} />
             </div>
-            <h3 className="mb-2 text-lg font-semibold text-white">{c.form.success}</h3>
-            <p className="text-sm leading-relaxed text-white/80">{c.toast}</p>
+            <h3 className="mb-2 text-lg font-semibold text-white">{tier === 'B2B' ? c.form.b2bSuccess : c.form.success}</h3>
+            <p className="text-sm leading-relaxed text-white/80">{tier === 'B2B' ? c.form.b2bToast : c.toast}</p>
             <button
               className="button button-primary mt-6 w-full"
               onClick={() => setShowPopup(false)}
