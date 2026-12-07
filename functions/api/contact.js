@@ -136,16 +136,16 @@ const SPONSOR_TEMPLATES = {
 
 const B2B_TEMPLATES = {
   nl: {
-    subject: 'Bevestiging B2B-partnership in natura – Project 15/70',
-    body: `Beste [Contact Person],\n\nHartelijk dank voor uw interesse om als B2B-partner in natura bij te dragen aan Project 15/70 voor Save the Children. Geweldig dat uw bedrijf samen met ons grenzen wil verleggen voor kinderen wereldwijd!\n\nMet deze e-mail bevestigen wij de ontvangst van uw aanmelding als [Selected Package].\n\nDit is een samenwerking op basis van diensten, expertise of materiaal, en dus géén directe gelddonatie waarvoor een fiscaal attest wordt opgemaakt. Wij nemen zo snel mogelijk contact met u op om te bekijken hoe uw bijdrage het beste kan worden ingezet richting de 17.500 hoogtemeters in Albir, en om een passende zichtbaarheid op maat af te spreken.\n\nHeeft u in de tussentijd nog vragen? Reageer dan gerust op deze e-mail.`,
+    subject: 'Bevestiging B2B-sponsoring in natura – Project 15/70',
+    body: `Beste [Contact Person],\n\nHartelijk dank voor uw interesse om als B2B-sponsor in natura bij te dragen aan Project 15/70 voor Save the Children. Geweldig dat uw bedrijf samen met ons grenzen wil verleggen voor kinderen wereldwijd!\n\nMet deze e-mail bevestigen wij de ontvangst van uw aanmelding als [Selected Package].\n\nDit is een sponsoring op basis van diensten, expertise of materiaal, en dus géén directe gelddonatie waarvoor een fiscaal attest wordt opgemaakt. Wij nemen zo snel mogelijk contact met u op om te bekijken hoe uw bijdrage het beste kan worden ingezet richting de 17.500 hoogtemeters in Albir, en om een passende zichtbaarheid op maat af te spreken.\n\nHeeft u in de tussentijd nog vragen? Reageer dan gerust op deze e-mail.`,
   },
   en: {
-    subject: 'Confirmation of B2B in-kind partnership – Project 15/70',
-    body: `Dear [Contact Person],\n\nThank you very much for your interest in contributing as a B2B partner in kind to Project 15/70 for Save the Children. It is wonderful that your company wants to join us in pushing boundaries for children worldwide!\n\nWith this email, we confirm the receipt of your application as [Selected Package].\n\nThis is a partnership based on services, expertise or materials, and therefore not a direct cash donation for which a tax certificate is issued. We will contact you as soon as possible to discuss how your contribution can best be used towards the 17,500 altitude meters in Albir, and to agree on tailored visibility.\n\nIf you have any questions in the meantime, please feel free to reply to this email.`,
+    subject: 'Confirmation of B2B in-kind sponsorship – Project 15/70',
+    body: `Dear [Contact Person],\n\nThank you very much for your interest in contributing as a B2B sponsor in kind to Project 15/70 for Save the Children. It is wonderful that your company wants to join us in pushing boundaries for children worldwide!\n\nWith this email, we confirm the receipt of your application as [Selected Package].\n\nThis is a sponsorship based on services, expertise or materials, and therefore not a direct cash donation for which a tax certificate is issued. We will contact you as soon as possible to discuss how your contribution can best be used towards the 17,500 altitude meters in Albir, and to agree on tailored visibility.\n\nIf you have any questions in the meantime, please feel free to reply to this email.`,
   },
   es: {
-    subject: 'Confirmación de asociación B2B en especie – Project 15/70',
-    body: `Estimado/a [Contact Person],\n\nMuchas gracias por su interés en contribuir como socio B2B en especie a Project 15/70 para Save the Children. ¡Es fantástico que su empresa quiera unirse a nosotros para superar límites por los niños de todo el mundo!\n\nPor medio de este correo electrónico, confirmamos la recepción de su solicitud como [Selected Package].\n\nSe trata de una colaboración basada en servicios, experiencia o material, y por tanto no es una donación en efectivo directa para la que se emite un certificado fiscal. Nos pondremos en contacto con usted lo antes posible para estudiar cómo puede aprovecharse mejor su aporte hacia los 17.500 metros de desnivel en Albir, y acordar una visibilidad a medida.\n\nSi tiene alguna pregunta mientras tanto, no dude en responder a este correo electrónico.`,
+    subject: 'Confirmación de patrocinio B2B en especie – Project 15/70',
+    body: `Estimado/a [Contact Person],\n\nMuchas gracias por su interés en contribuir como patrocinador B2B en especie a Project 15/70 para Save the Children. ¡Es fantástico que su empresa quiera unirse a nosotros para superar límites por los niños de todo el mundo!\n\nPor medio de este correo electrónico, confirmamos la recepción de su solicitud como [Selected Package].\n\nSe trata de un patrocinio basado en servicios, experiencia o material, y por tanto no es una donación en efectivo directa para la que se emite un certificado fiscal. Nos pondremos en contacto con usted lo antes posible para estudiar cómo puede aprovecharse mejor su aporte hacia los 17.500 metros de desnivel en Albir, y acordar una visibilidad a medida.\n\nSi tiene alguna pregunta mientras tanto, no dude en responder a este correo electrónico.`,
   },
 };
 
@@ -259,9 +259,9 @@ export async function onRequestPost(context) {
 
       const adminTemplate = ADMIN_TEMPLATES[lang];
       const b2bNote = {
-        nl: 'Dit is een B2B-partnership in natura: géén directe gelddonatie en géén fiscaal attest.',
-        en: 'This is a B2B in-kind partnership: not a direct cash donation and no tax certificate.',
-        es: 'Se trata de una asociación B2B en especie: no es una donación en efectivo directa ni se emite certificado fiscal.',
+        nl: 'Dit is een B2B-sponsoring in natura: géén directe gelddonatie en géén fiscaal attest.',
+        en: 'This is a B2B in-kind sponsorship: not a direct cash donation and no tax certificate.',
+        es: 'Se trata de un patrocinio B2B en especie: no es una donación en efectivo directa ni se emite certificado fiscal.',
       }[lang];
 
       const adminLines = [
