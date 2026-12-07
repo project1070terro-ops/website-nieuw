@@ -50,6 +50,7 @@ interface SponsoringCopy {
     b2bSubmit: string;
     b2bSuccess: string;
     b2bToast: string;
+    subscribeLabel: string;
   };
 }
 
@@ -115,6 +116,7 @@ const copy: Record<Language, SponsoringCopy> = {
       b2bSubmit: 'VERSTUUR B2B VOORSTEL ➔',
       b2bSuccess: 'Bedankt voor uw B2B-voorstel. We nemen zo snel mogelijk contact met u op.',
       b2bToast: 'Bedankt voor uw B2B-voorstel! Wij hebben uw gegevens in goede orde ontvangen en nemen binnenkort contact op om de mogelijkheden te bespreken.',
+      subscribeLabel: 'Houd mij per e-mail op de hoogte van projectmijlpalen en sponsorupdates.',
     },
   },
   en: {
@@ -178,6 +180,7 @@ const copy: Record<Language, SponsoringCopy> = {
       b2bSubmit: 'SEND B2B PROPOSAL ➔',
       b2bSuccess: 'Thank you for your B2B proposal. We will get back to you as soon as possible.',
       b2bToast: 'Thank you for your B2B proposal! We have received your details and will contact you soon to discuss the possibilities.',
+      subscribeLabel: 'Keep me updated via email on project milestones and sponsor updates.',
     },
   },
   es: {
@@ -241,6 +244,7 @@ const copy: Record<Language, SponsoringCopy> = {
       b2bSubmit: 'ENVIAR PROPUESTA B2B ➔',
       b2bSuccess: 'Gracias por su propuesta B2B. Nos pondremos en contacto con usted lo antes posible.',
       b2bToast: '¡Gracias por su propuesta B2B! Hemos recibido sus datos correctamente y nos pondremos en contacto pronto para analizar las posibilidades.',
+      subscribeLabel: 'Manténganme informado por correo electrónico sobre los hitos del proyecto y las novedades para patrocinadores.',
     },
   },
 };
@@ -499,7 +503,7 @@ export function Sponsoring({ t, language, navigate, onSponsoring, totalDonated }
               checked={subscribe}
               onChange={(event) => setSubscribe(event.target.checked)}
             />
-            <span className="leading-snug">{t.subscribeLabel}</span>
+            <span className="leading-snug">{c.form.subscribeLabel}</span>
           </label>
           {error && <p className="error-message">{error}</p>}
           <button className="button button-primary cta-large" type="submit" disabled={saving}>
