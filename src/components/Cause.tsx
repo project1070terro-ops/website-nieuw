@@ -31,6 +31,18 @@ export function Cause({ t, navigate }: CauseProps) {
           </div>
         ))}
       </article>
+      <section className="cause-video-section">
+        <h3>{t.causeVideoTitle}</h3>
+        <div className="cause-video-wrapper">
+          <iframe
+            src="https://www.youtube.com/embed/PpdEFh9fks4?rel=0"
+            title="Save the Children video"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+            allowFullScreen
+            loading="lazy"
+          />
+        </div>
+      </section>
       <section className="cause-link-section">
         <a className="cause-link" href={STC_URL} target="_blank" rel="noreferrer">
           <img className="cta-stc" src="/images/sponsor/stc-embleem.png" alt="Save the Children" />

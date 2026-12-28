@@ -140,8 +140,7 @@ export function Footer({ t, language, page, navigate, maintenance, sponsorLogos,
               </a>
             </div>
             <a className="footer-stc" href={STC_URL} target="_blank" rel="noreferrer">
-              <img src="/images/sponsor/stc-embleem.png" alt="Save the Children" />
-              <span>SAVE THE CHILDREN</span>
+              <img src="/images/sponsor/stc-logo-text.png" alt="Save the Children" />
             </a>
           </div>
 
