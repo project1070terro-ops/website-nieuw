@@ -507,7 +507,7 @@ export function Sponsoring({ t, language, navigate, onSponsoring, totalDonated }
           </label>
           {error && <p className="error-message">{error}</p>}
           <button className="button button-primary cta-large" type="submit" disabled={saving}>
-            {saving ? '...' : (tier === 'B2B' ? c.form.b2bSubmit : c.form.submit)}
+            <img className="cta-stc" src="/images/sponsor/stc-embleem.png" alt="Save the Children" /> {saving ? '...' : (tier === 'B2B' ? c.form.b2bSubmit : c.form.submit)}
           </button>
         </form>
       </section>

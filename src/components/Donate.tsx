@@ -245,7 +245,7 @@ export function Donate({ t, language, navigate, donations, totalDonated, onDonat
           {messageBlocked && <p className="text-xs font-normal text-orange-500 mt-1 block lowercase-reset">{t.messageBlocked}</p>}
           {error && <p className="error-message">{error}</p>}
           <button className="button button-primary" disabled={saving}>
-            {saving ? 'Saving...' : t.donateNow} <Check size={17} />
+            <img className="cta-stc" src="/images/sponsor/stc-embleem.png" alt="Save the Children" /> {saving ? 'Saving...' : t.donateNow} <Check size={17} />
           </button>
         </form>
 
