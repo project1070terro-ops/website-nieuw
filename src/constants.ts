@@ -112,7 +112,7 @@ Voor de uitrusting en omkadering kan Terro rekenen op de onvoorwaardelijke steun
     donateNow: 'Doneer en koop hoogtemeters',
     recent: 'Recente donateurs',
     noDonors: 'Jouw naam kan hier straks tussen staan.',
-    tiers: [['Berggeit', '€10', '10 hm'], ['Klimmer', '€25', '25 hm'], ['Koning van de Berg', '€50', '50 hm'], ['Legende', '€100+', '100+ hm']],
+    tiers: [['Berggeit', '€15', '15 hm'], ['Klimmer', '€35', '35 hm'], ['Koning van de Berg', '€50', '50 hm'], ['Legende', '€80', '80 hm']],
     contactTitle: 'Neem contact op',
     contactLead: `Een vraag, een briljant idee of gewoon zin om mee te trappen?
 
@@ -241,7 +241,7 @@ When it comes to equipment, Terro can rely on the unconditional support of frien
     donateNow: 'Donate and buy vertical meters',
     recent: 'Recent donors',
     noDonors: 'Your name can be here soon.',
-    tiers: [['Mountain Goat', '€10', '10 vm'], ['Climber', '€25', '25 vm'], ['King of the Mountain', '€50', '50 vm'], ['Legend', '€100+', '100+ vm']],
+    tiers: [['Mountain Goat', '€15', '15 vm'], ['Climber', '€35', '35 vm'], ['King of the Mountain', '€50', '50 vm'], ['Legend', '€80', '80 vm']],
     contactTitle: 'Get in touch',
     contactLead: `A question, a brilliant idea or just feel like pedalling along?
 
@@ -370,7 +370,7 @@ En cuanto al material, Terro no deja nada al azar: todo debe estar siempre perfe
     donateNow: 'Dona y compra metros de desnivel',
     recent: 'Donantes recientes',
     noDonors: 'Tu nombre puede estar aquí pronto.',
-    tiers: [['Cabra de montaña', '€10', '10 md'], ['Escalador', '€25', '25 md'], ['Rey de la montaña', '€50', '50 md'], ['Leyenda', '€100+', '100+ md']],
+    tiers: [['Cabra de montaña', '€15', '15 md'], ['Escalador', '€35', '35 md'], ['Rey de la montaña', '€50', '50 md'], ['Leyenda', '€80', '80 md']],
     contactTitle: 'Ponte en contacto',
     contactLead: `¿Una pregunta, una idea brillante o simplemente ganas de pedalear?
 
