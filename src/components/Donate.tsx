@@ -45,6 +45,8 @@ export function Donate({ t, language, totalDonated }: DonateProps) {
           );
         })}
       </section>
+
+      <section className="home-cta"></section>
     </>
   );
 }
