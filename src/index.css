@@ -1536,6 +1536,11 @@ main { flex: 1; }
 .donation-form input:focus, .donation-form textarea:focus { border-color: rgba(249, 115, 22, 0.5); box-shadow: 0 0 0 3px rgba(249, 115, 22, 0.08); }
 .donation-form .button { margin-top: 8px; }
 
+/* Save the Children widget embed on the donation page */
+.donation-form.donate-widget { max-width: 860px; margin: 0 auto 64px; }
+.donate-widget iframe { width: 100%; height: 540px; border: none; border-radius: 8px; background: transparent; display: block; }
+@media (max-width: 860px) { .donation-form.donate-widget { margin-bottom: 48px; } .donate-widget iframe { height: 520px; } }
+
 /* Checkbox opt-in (nieuwsbrief) — altijd netjes naast de tekst */
 .donation-form label.newsletter-optin,
 .contact-form label.newsletter-optin {
