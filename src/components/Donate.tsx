@@ -20,8 +20,6 @@ export function Donate({ t, language, totalDonated }: DonateProps) {
     return `https://actie.voorsavethechildren.nl/fundraisers/project15-70/donate?amount=${amount}&locale=${language}`;
   }
 
-  const widgetSrc = `https://actie.voorsavethechildren.nl/flexplate/fundraisers/project15-70/widget?width=100%25&locale=${language}`;
-
   return (
     <>
       <PageIntro title={t.donateTitle} lead={t.donateLead} className="donate-intro" />
@@ -46,20 +44,6 @@ export function Donate({ t, language, totalDonated }: DonateProps) {
             </a>
           );
         })}
-      </section>
-
-      <section className="donation-form donate-widget">
-        <p className="eyebrow">{t.donationForm}</p>
-        <h2>{t.choose}</h2>
-        <iframe
-          src={widgetSrc}
-          width="100%"
-          height="540"
-          frameBorder="0"
-          allowTransparency
-          title="Save the Children donation widget"
-          loading="lazy"
-        />
       </section>
     </>
   );

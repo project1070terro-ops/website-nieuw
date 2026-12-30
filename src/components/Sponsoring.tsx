@@ -258,6 +258,8 @@ const PACKAGE_EUROS: Record<string, number> = {
 
 export function Sponsoring({ t, language, navigate, onSponsoring, totalDonated }: SponsoringProps) {
   const c = copy[language];
+  const verticalMeters = Math.round(totalDonated);
+  const progress = Math.min((verticalMeters / 17500) * 100, 100);
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [tier, setTier] = useState(c.form.tierOptions[0].key);
@@ -382,7 +384,7 @@ export function Sponsoring({ t, language, navigate, onSponsoring, totalDonated }
       <PageIntro title={c.title} lead={c.lead} className="!pb-2" />
 
       {/* <Meter totalDonated={totalDonated} t={t} /> */}
-      <MountainProgress percentage={15} language={language} />
+      <MountainProgress percentage={progress} language={language} />
 
       <section className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
         <div className="hidden md:block overflow-x-auto">
