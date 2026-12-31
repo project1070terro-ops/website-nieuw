@@ -62,3 +62,13 @@ De donaties staan in het eigen Supabase-project van de gebruiker (organisatie `p
 5. **Project Settings → API Keys**: hier staan de Project URL en publishable key (staan ook in `.env`)
 
 De tabel is opgezet via `supabase/migrations/20260830143653_create_project1070_donations.sql`. RLS-policies: publiek mag SELECT + INSERT, geen UPDATE/DELETE (wissen kan dus enkel via het dashboard).
+
+## Save the Children meeting 15/1 — open punten
+
+- Vooraf ingestelde donatiebedragen / sponsorpakketten (Brons €250 / Zilver €500 / Goud €1000) op de StC-pagina.
+- Zakelijk / bedrijfs-donatieflow en fiscale attesten.
+- Read-only API-key, webhook of maandelijkse export voor bevestigde donaties (meter bijwerken).
+- **Return-URL na een donatie**, zodat de Project 15/70-website een definitief bedankje kan tonen.
+- Privacy: welke namen/bedragen mogen publiek getoond worden.
+- Widget-breedte / embed-opties.
+- E-mail whitelist voor `project1570.org` (info@ / sponsoring@).
