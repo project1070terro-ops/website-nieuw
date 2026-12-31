@@ -110,3 +110,8 @@ De tabel is opgezet via `supabase/migrations/20260830143653_create_project1070_d
    - Wanneer kan de StC-actiepagina volledig live?
    - Wanneer verwachten jullie een antwoord van IT over API/webhook/preset bedragen?
    - Hebben jullie nog iets nodig van ons (teksten, afbeeldingen, logo’s) voor de actiepagina?
+
+10. **Footer-link Save the Children**
+    - Naar welke pagina kunnen we het StC-logo in onze footer linken, zodat bezoekers niet meteen op een generieke doneerpagina landen?
+    - We zoeken een URL die uitlegt naar welke actie/campagne de Project 15/70-donaties gaan (bijv. een campagnepagina of ‘over ons’-pagina).
+    - Voorgestelde begeleidende tekst: “Klik op het logo en ontdek waar jouw donatie het verschil maakt.”
