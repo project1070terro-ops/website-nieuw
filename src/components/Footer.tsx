@@ -26,7 +26,7 @@ const footerLabels: Record<Language, { privacy: string; copyright: ReactNode; co
   es: { privacy: 'Privacidad y Aviso Legal', copyright: <>© 2026 - 2029 Project 15<span className="brand-slash">/</span>70. Sitio web desarrollado por Terro.</>, contact: 'CONTACTO', general: 'General:', sponsorship: 'Patrocinio & Servicios:', partners: 'SOCIOS', sponsorsGold: 'SPONSORS GOLD', sponsorsSilver: 'PATROCINADORES PLATA', sponsorsBronze: 'PATROCINADORES BRONCE' },
 };
 
-const STC_URL = 'https://www.savethechildren.org/';
+const STC_URL = 'https://www.savethechildren.net/';
 
 function cleanDomain(url: string): string {
   try {

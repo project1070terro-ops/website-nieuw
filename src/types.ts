@@ -107,6 +107,7 @@ export interface TranslationContent {
   causeLead: string;
   causeSections: Array<[string, string]>;
   causeLinkLabel: string;
+  causeLinkUrl: string;
   causeVideoTitle: string;
   donateCauseTitle: string;
   donateCauseText: string;
