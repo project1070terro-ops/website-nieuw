@@ -1,4 +1,4 @@
-import { ArrowRight, CircleArrowOutUpRight } from 'lucide-react';
+import { ArrowRight } from 'lucide-react';
 import type { Page, TranslationContent } from '../types';
 import { BrandText } from './BrandText';
 import { PageIntro } from './PageIntro';
@@ -40,13 +40,6 @@ export function Cause({ t, navigate }: CauseProps) {
             loading="lazy"
           />
         </div>
-      </section>
-      <section className="cause-link-section">
-        <a className="cause-link" href={t.causeLinkUrl} target="_blank" rel="noreferrer">
-          <img className="cta-stc" src="/images/sponsor/stc-embleem.png" alt="Save the Children" />
-          {t.causeLinkLabel}
-          <CircleArrowOutUpRight size={15} />
-        </a>
       </section>
       <Stats t={t} />
       <section className="home-cta">
