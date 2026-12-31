@@ -124,6 +124,8 @@ export interface TranslationContent {
   sponsored: string;
   goal: string;
   donateIntro: string;
+  donateInfoTitle: string;
+  donateInfo: string;
   donationForm: string;
   choose: string;
   name: string;
