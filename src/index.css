@@ -656,7 +656,7 @@ main { flex: 1; }
   content: '';
   position: absolute;
   inset: 0;
-  background: url('/images/hero/boven-footer-banner.webp') no-repeat left -15px bottom -22px / clamp(240px, 26vw, 360px) auto;
+  background: url('/images/hero/boven-footer-banner.webp') no-repeat left -15px bottom 30px / clamp(240px, 26vw, 360px) auto;
   opacity: 0.7;
   pointer-events: none;
 }
@@ -1511,7 +1511,19 @@ main { flex: 1; }
 .tier span { font-size: 13px; font-weight: 700; color: rgba(255,255,255,0.85); }
 .tier strong { font-size: 26px; font-weight: 900; }
 .tier small { font-size: 11px; letter-spacing: 0.1em; color: rgba(255,255,255,0.5); text-transform: uppercase; }
-@media (max-width: 860px) { .tier-grid { padding: 16px 24px; } }
+.tier.tier-custom .tier-custom-text { display: flex; align-items: baseline; gap: 8px; }
+@media (max-width: 860px) {
+  .tier-grid { padding: 16px 24px; grid-template-columns: repeat(2, 1fr); }
+  .tier.tier-custom {
+    grid-column: 1 / -1;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    padding: 14px 18px;
+    gap: 12px;
+  }
+  .tier.tier-custom strong { font-size: 18px; }
+}
 
 .donate-lower { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; padding: 32px 40px 64px; max-width: 900px; margin: 0 auto; }
 .donation-form { background: var(--anthracite); border-radius: 12px; padding: 32px; border: 1px solid rgba(255,255,255,0.05); text-align: left; }

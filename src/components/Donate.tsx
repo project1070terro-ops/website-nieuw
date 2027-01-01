@@ -67,9 +67,11 @@ export function Donate({ t, language, totalDonated }: DonateProps) {
           style={{ textDecoration: 'none', color: 'inherit' }}
         >
           <Banknote size={20} />
-          <span>{custom.title}</span>
-          <strong>{custom.price}</strong>
-          <small>{custom.hm}</small>
+          <div className="tier-custom-text">
+            <span>{custom.title}</span>
+            <strong>{custom.price}</strong>
+          </div>
+          {custom.hm && <small>{custom.hm}</small>}
         </a>
       </section>
 
