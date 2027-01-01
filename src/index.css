@@ -1493,7 +1493,7 @@ main { flex: 1; }
 @keyframes shimmer { 0% { transform: translateX(-100%); } 100% { transform: translateX(100%); } }
 .meter-section > p { color: rgba(255,255,255,0.72); margin-top: 20px; font-size: 15px; max-width: 720px; margin-left: auto; margin-right: auto; text-align: left; }
 
-.tier-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 16px; padding: 24px 40px; max-width: 900px; margin: 0 auto; }
+.tier-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; padding: 24px 40px; max-width: 900px; margin: 0 auto; }
 .tier {
   background: var(--anthracite);
   border: 1px solid rgba(255,255,255,0.08);
@@ -1511,21 +1511,20 @@ main { flex: 1; }
 .tier span { font-size: 13px; font-weight: 700; color: rgba(255,255,255,0.85); }
 .tier strong { font-size: 26px; font-weight: 900; }
 .tier small { font-size: 11px; letter-spacing: 0.1em; color: rgba(255,255,255,0.5); text-transform: uppercase; }
-@media (max-width: 860px) { .tier-grid { padding: 16px 24px; } }
-@media (max-width: 640px) {
-  .tier.tier-custom {
-    grid-column: 1 / -1;
-    flex-direction: row;
-    align-items: center;
-    justify-content: center;
-    padding: 14px 18px;
-    gap: 12px;
-    white-space: nowrap;
-  }
-  .tier.tier-custom svg { margin-bottom: 0; }
-  .tier.tier-custom strong { font-size: 18px; }
-  .tier.tier-custom small:empty { display: none; }
+.tier.tier-custom {
+  grid-column: 1 / -1;
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
+  padding: 18px 24px;
+  gap: 12px;
+  min-height: 120px;
+  white-space: nowrap;
 }
+.tier.tier-custom svg { margin-bottom: 0; }
+.tier.tier-custom strong { font-size: 18px; }
+.tier.tier-custom small:empty { display: none; }
+@media (max-width: 860px) { .tier-grid { padding: 16px 24px; grid-template-columns: repeat(2, 1fr); } }
 
 .donate-lower { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; padding: 32px 40px 64px; max-width: 900px; margin: 0 auto; }
 .donation-form { background: var(--anthracite); border-radius: 12px; padding: 32px; border: 1px solid rgba(255,255,255,0.05); text-align: left; }
