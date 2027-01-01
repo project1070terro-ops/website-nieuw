@@ -26,7 +26,7 @@ const footerLabels: Record<Language, { privacy: string; copyright: ReactNode; co
   es: { privacy: 'Privacidad y Aviso Legal', copyright: <>© 2026 - 2029 Project 15<span className="brand-slash">/</span>70. Sitio web desarrollado por Terro.</>, contact: 'CONTACTO', general: 'General:', sponsorship: 'Patrocinio & Servicios:', partners: 'SOCIOS', sponsorsGold: 'SPONSORS GOLD', sponsorsSilver: 'PATROCINADORES PLATA', sponsorsBronze: 'PATROCINADORES BRONCE', stcCaption: 'Haz clic en el logo y descubre dónde tu donación marca la diferencia.' },
 };
 
-const STC_URL = 'https://www.savethechildren.net/';
+// TODO: link naar Save the Children-campagnepagina toevoegen zodra Vera die URL doorgeeft
 
 function cleanDomain(url: string): string {
   try {
@@ -139,9 +139,9 @@ export function Footer({ t, language, page, navigate, maintenance, sponsorLogos,
                 <Instagram size={20} />
               </a>
             </div>
-            <a className="footer-stc" href={STC_URL} target="_blank" rel="noreferrer">
+            <div className="footer-stc">
               <img src="/images/sponsor/stc-logo-text.png" alt="Save the Children" />
-            </a>
+            </div>
             <p className="text-xs text-white/60 mt-2 max-w-[260px]">{footerLabels[language].stcCaption}</p>
           </div>
 
