@@ -671,11 +671,14 @@ main { flex: 1; }
 @media (max-width: 640px) {
   .home-cta { padding: calc(60px * 2 / 3) 24px calc(100px * 2 / 3); }
   .home-cta .button,
-  .home-cta .cta-large {
+  .home-cta .cta-large,
+  .cta-large,
+  .hero-actions .button {
     font-size: 10px;
-    padding: 10px 14px;
+    padding: 10px 12px;
     white-space: nowrap;
   }
+  .cta-stc { height: 20px; width: 20px; padding: 2px; }
 }
 
 /* ===== PAGE INTRO ===== */
@@ -1840,7 +1843,7 @@ footer.footer-orange-top {
 .footer-partner-placeholder:hover > svg,
 .footer-partner-placeholder:hover > img { filter: grayscale(0%); opacity: 1; }
 @media (max-width: 767px) {
-  .footer-container { padding: 32px 24px 0; }
+  .footer-container { padding: 48px 24px 0; }
   .footer-flex { gap: 24px; }
   .footer-sponsor { 
     align-self: center;
@@ -1875,7 +1878,7 @@ footer.footer-orange-top {
   .footer-copyright { text-align: center; }
 }
 @media (max-width: 768px) {
-  .footer-container { padding: 32px 16px 0; }
+  .footer-container { padding: 48px 16px 0; }
   .footer-grid { gap: 24px; }
   .footer-sponsor { align-self: flex-start; }
 }
